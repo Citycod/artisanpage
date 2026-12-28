@@ -135,6 +135,33 @@ nav a:not(.btn){display:none}
 .trades figure{max-width:440px;width:100%;margin:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.story{padding:0;background:radial-gradient(120% 80% at 70% 30%,#0E5232,#063D23 55%,#03200F)}
+.story .ch{padding-block:56px}
+.story h1 span{display:block;color:#5BE08A}
+.story .tag{color:#5BE08A;font-weight:700;margin-bottom:12px}
+.story .cue{margin-top:28px;color:#B9D8C6;font-size:.9rem}
+.story .btn.ghost{background:transparent;border-color:#3D7A58;color:#fff}
+.dots,.skipstory,.story .cue{display:none}
+.story.three{height:560vh}
+.three .stage{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden}
+.three canvas{position:absolute;inset:0;width:100%;height:100%}
+.three .chs{position:relative;height:100%;pointer-events:none}
+.three .ch{position:absolute;top:0;bottom:0;left:max(20px,env(safe-area-inset-left,0px));width:min(430px,40%);display:flex;flex-direction:column;justify-content:center;padding:0;opacity:0;will-change:opacity,transform}
+.three .ch:first-child{opacity:1}
+.three .ch:not(:first-child){visibility:hidden}
+.three .ch a{pointer-events:auto}
+.three .cue{display:block}
+.three .dots{display:flex;flex-direction:column;gap:10px;position:absolute;right:16px;top:50%;translate:0 -50%}
+.dots i{width:8px;height:8px;border-radius:8px;background:#3D7A58;transition:.3s}.dots i.on{height:26px;background:#5BE08A}
+.three .skipstory{display:block;position:absolute;right:20px;bottom:14px;color:#B9D8C6;font-size:.85rem}
+@media(max-aspect-ratio:21/20){
+.three .ch{width:auto;right:max(20px,env(safe-area-inset-right,0px));justify-content:flex-end;padding-bottom:46px}
+.three h1{font-size:2.6rem}.three .ch h2{font-size:1.75rem}.three .sub{font-size:.98rem;margin-top:10px}
+.three .row{margin-top:16px}.three .cue{margin-top:14px}
+.three .dots{right:6px;top:30%}
+}
+main{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -144,34 +171,19 @@ nav a:not(.btn){display:none}
 <nav aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a class="btn get" href="#get">Get the app</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-<div>
-<h1>Talk your job.<span>Get your quote.</span></h1>
-<p class="sub">Talk how you dey talk. Artisan Quote arranges your job, materials and prices into a clean quotation you can send your customer on WhatsApp.</p>
-<div class="row"><a class="btn get" href="#get">Get the app</a><a class="btn ghost" href="#how">See how it works</a></div>
+<section class="story deep" id="story" aria-label="Why Artisan Quote">
+<div class="stage">
+<div class="wrap chs">
+<div class="ch"><p class="tag">An example story</p><h1>Good work.<br><span>Lost job.</span></h1><p class="sub">Mr Tunde wants a new kitchen. He asks two carpenters for a price. One sends a voice note. One sends it in writing.</p><p class="cue">Scroll to see what happens ↓</p></div>
+<div class="ch"><h2>Five million for what?</h2><p class="sub">Carpenter B has the better price. But a voice note shows no wood, no labour and no transport. Mr Tunde is left guessing.</p></div>
+<div class="ch"><h2>So he picks the paper.</h2><p class="sub">Carpenter A charges two million more. His price is written line by line, so it feels safe to pay.</p></div>
+<div class="ch"><h2>Now B talks to Artisan Quote.</h2><p class="sub">He says it the same way, and adds what the money covers. The app arranges it into a quotation for him to check.</p></div>
+<div class="ch"><h2>Now his price can compete.</h2><p class="sub">Talk your job. Get your quote. Send it to your customer on WhatsApp.</p><div class="row"><a class="btn get" href="#get">Get the app</a><a class="btn ghost" href="#how">See how it works</a></div></div>
 </div>
-<div class="demo" id="demo">
-<div class="voice"><div class="wave" aria-hidden="true"></div><p id="said">“Customer na Mr Tunde. Two wardrobe, one hundred and fifty thousand each. TV console eighty-five. Workmanship forty, transport ten.”</p></div>
-<div class="paper" aria-label="Sample quotation">
-<div class="ph"><span><b>Mr Tunde</b><br>Sample quotation</span><strong>QUOTE</strong></div>
-<div class="ln"><span>Wardrobe × 2</span><b>₦300,000</b></div>
-<div class="ln"><span>TV console</span><b>₦85,000</b></div>
-<div class="ln"><span>Workmanship</span><b>₦40,000</b></div>
-<div class="ln"><span>Transport</span><b>₦10,000</b></div>
-<div class="tot"><span>Total</span><span id="heroTotal">₦435,000</span></div>
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<a class="skipstory" href="#how">Skip the story</a>
 </div>
-<button class="replay" type="button" id="replay">Play the example again</button>
-</div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-<h2 class="reveal">Good work deserves a proper quotation</h2>
-<p class="sub reveal">A customer comparing two artisans can only judge what each one sends.</p>
-<div class="two">
-<div class="card reveal l"><h3>A quick voice note</h3><div class="bubble">“Oga, everything go be like five million.”</div><p>No breakdown. The customer has to guess what is inside.</p></div>
-<div class="card reveal r"><h3>A written quotation</h3><div class="mini"><div><span>Materials</span><b>₦3,900,000</b></div><div><span>Workmanship</span><b>₦950,000</b></div><div><span>Transport</span><b>₦150,000</b></div><div><b>Total</b><b>₦5,000,000</b></div></div><p>Same price. Now the customer can see it and trust it.</p></div>
-</div></div></section>
-
+</section>
 <section id="how"><div class="wrap">
 <h2 class="reveal">Three steps from talk to WhatsApp</h2>
 <div class="how">
@@ -253,11 +265,6 @@ var $=function(s){return document.querySelector(s)},all=function(s){return [].sl
 var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(APK_URL){var c=$("#cta");c.href=APK_URL;c.textContent="Download for Android";$("#getText").textContent="Download the app, install it on your Android phone and make your first quote.";$("#copy").hidden=true;$("#mail").hidden=true;all("a.get").forEach(function(a){a.textContent="Download app"})}
 $("#copy").onclick=function(){var done=function(){$("#copied").textContent="Copied"};navigator.clipboard.writeText("uplix28@gmail.com").then(done,function(){getSelection().selectAllChildren($("#mail .email"));$("#copied").textContent="Selected, press copy"})};
-var w=$(".wave");for(var i=0;i<34;i++){var b=document.createElement("b");b.style.height=(18+Math.abs(Math.sin(i*1.7))*20)+"%";b.style.animationDelay=(-(i%7)*.11)+"s";w.appendChild(b)}
-var timers=[];
-function play(){if(still)return;timers.forEach(clearTimeout);timers=[];var d=$("#demo"),rows=all("#demo .ln,#demo .tot");rows.forEach(function(r){r.classList.add("off")});d.classList.add("playing");
-rows.forEach(function(r,i){timers.push(setTimeout(function(){r.classList.remove("off")},1300+i*520))});timers.push(setTimeout(function(){d.classList.remove("playing")},4200))}
-$("#replay").hidden=still;$("#replay").onclick=play;play();
 if(!("IntersectionObserver" in window))return;
 if(!still){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
 all(".reveal").forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el)}});
@@ -273,5 +280,6 @@ $("#work").innerHTML=(v?"<s>₦40,000</s>":"")+f(t[0]);$("#words").textContent=t
 (function tick(n){var k=still?1:Math.min(1,(n-s)/600);cur=a+(t[1]-a)*k;$("#total").textContent=f(cur);if(k<1)raf=requestAnimationFrame(tick)})(s)}});
 })();
 </script>
+<script type="module" src="story.js"></script>
 </body>
 </html>
