@@ -258,20 +258,16 @@ canvas.fx.front{z-index:3}
 
 <section class="deep" id="get"><div class="wrap reveal">
 <h2>Your work fine. Make your quote fine too.</h2>
-<p class="sub" id="getText">We are testing Artisan Quote with artisans. Email us to join the testers.</p>
-<div class="row"><a class="btn" id="cta" href="mailto:uplix28@gmail.com?subject=Artisan%20Quote%20tester">Join the testers</a><button class="btn" type="button" id="copy">Copy email address</button></div>
-<p class="note" id="mail"><span class="email">uplix28@gmail.com</span> <span role="status" id="copied"></span></p>
+<p class="sub" id="getText">Download the Android tester app, install it on your phone, and make your first quote.</p>
+<div class="row"><a class="btn" id="cta" href="https://github.com/Citycod/artisanpage/releases/download/v0.1.0-build6/app-release.apk">Download for Android</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Artisan Quote. Built by Uplix </span><span></span><span>Help and data deletion: <span class="email">uplix28@gmail.com</span></span></div></footer>
 <script>
 (function(){
-// Paste the public https link to your APK here and the download button switches on.
-var APK_URL="";
 var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
 var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(APK_URL){var c=$("#cta");c.href=APK_URL;c.textContent="Download for Android";$("#getText").textContent="Download the app, install it on your Android phone and make your first quote.";$("#copy").hidden=true;$("#mail").hidden=true;all("a.get").forEach(function(a){a.textContent="Download app"})}
-$("#copy").onclick=function(){var done=function(){$("#copied").textContent="Copied"};navigator.clipboard.writeText("uplix28@gmail.com").then(done,function(){getSelection().selectAllChildren($("#mail .email"));$("#copied").textContent="Selected, press copy"})};
+all("a.get").forEach(function(a){a.href=$("#cta").href;a.textContent="Download app"});
 if(!("IntersectionObserver" in window))return;
 if(!still){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
 all(".reveal").forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el)}});
