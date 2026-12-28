@@ -64,7 +64,7 @@ async function start() {
   const vCard = card(voice), aCard = card(quoteA), bCard = card(quoteB);
 
   /* the questions a bare price leaves behind */
-  const doubts = [["Which wood?", -2.2, 2.0], ["Labour na how much?", 1.7, 1.25], ["Transport dey inside?", -1.8, -1.8], ["Why five million?", 1.6, -2.3]].map(([s, x, y]) => {
+  const doubts = [["Which wood?", -2.2, 2.0], ["Labour na how much?", 1.7, 1.25], ["Transport dey inside?", -1.8, -2.4], ["Why five million?", 1.9, -1.7]].map(([s, x, y]) => {
     const c = document.createElement("canvas"); c.width = 512; c.height = 112;
     const g = c.getContext("2d");
     round(g, 4, 4, 504, 104, 52, "#F4C542");
