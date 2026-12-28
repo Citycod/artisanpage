@@ -4,7 +4,8 @@ export const naira = n => "₦" + Math.round(n).toLocaleString("en-NG");
 const items = prices => [["Base cabinets", "HDF board, soft-close hinges", 12, prices[0]], ["Wall cabinets", "HDF board, white finish", 10, prices[1]],
   ["Granite worktop", "Supply and fitting", 1, prices[2]], ["Sink, tap and handles", "Stainless steel", 1, prices[3]]];
 export const QUOTES = {
-  a: { name: "Ade Interiors", initials: "AI", no: "Q-0107", items: items([210000, 150000, 980000, 400000]), work: 1350000, transport: 250000, words: "Seven million naira only" },
+  t: { name: "Ngozi Stitches", initials: "NS", no: "Q-0018", trade: "Tailoring and fashion", customer: "Madam Kemi", project: "Aso ebi, 10 gowns", projectSub: "Sewing and finishing",
+    items: [["Lining", "One per gown", 10, 8000], ["Beads and stones", "Neckline and sleeves", 10, 7000]], work: 380000, transport: 20000, words: "Five hundred and fifty thousand naira only" },
   b: { name: "Bayo Woodworks", initials: "BW", no: "Q-0042", items: items([150000, 110000, 700000, 300000]), work: 950000, transport: 150000, words: "Five million naira only" }
 };
 export function drawQuote(q, canvas = document.createElement("canvas")) {
@@ -17,14 +18,14 @@ export function drawQuote(q, canvas = document.createElement("canvas")) {
   box(0, 0, W, H, "#fff"); box(0, 0, W, 16, deep);
   box(L, 70, 92, 92, deep); t(q.initials, L + 46, 129, 36, "#fff", 800, "center", "Manrope");
   t(q.name, L + 116, 102, 36, deep, 800, "left", "Manrope");
-  t("Carpentry and furniture", L + 116, 136, 21, muted);
+  t(q.trade || "Carpentry and furniture", L + 116, 136, 21, muted);
   t("12 Sample Street, Ikeja, Lagos", L + 116, 166, 21, muted);
   t("0800 000 0000", L + 116, 196, 21, muted);
   t("QUOTATION", R, 108, 50, green, 800, "right", "Manrope");
   [["Quote no.", q.no], ["Date", "28 Dec 2026"], ["Currency", "NGN"]].forEach(([k, v], i) => { t(k, R - 180, 150 + i * 32, 21, muted); t(v, R, 150 + i * 32, 21, ink, 700, "right"); });
   box(L, 250, R - L, 2, deep);
-  t("BILL TO", L, 296, 19, muted, 700); t("Mr Tunde", L, 334, 30, ink, 700); t("Ikeja, Lagos", L, 366, 21, muted);
-  t("PROJECT", 560, 296, 19, muted, 700); t("Kitchen cabinets", 560, 334, 30, ink, 700); t("Supply and installation", 560, 366, 21, muted);
+  t("BILL TO", L, 296, 19, muted, 700); t(q.customer || "Mr Tunde", L, 334, 30, ink, 700); t("Ikeja, Lagos", L, 366, 21, muted);
+  t("PROJECT", 560, 296, 19, muted, 700); t(q.project || "Kitchen cabinets", 560, 334, 30, ink, 700); t(q.projectSub || "Supply and installation", 560, 366, 21, muted);
   box(L, 405, R - L, 54, deep);
   t("#", L + 18, 440, 19, "#fff", 700); t("DESCRIPTION", L + 62, 440, 19, "#fff", 700); t("QTY", 555, 440, 19, "#fff", 700, "center");
   t("UNIT PRICE", 735, 440, 19, "#fff", 700, "right"); t("AMOUNT", R - 18, 440, 19, "#fff", 700, "right");

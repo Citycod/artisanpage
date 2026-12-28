@@ -28,15 +28,33 @@ async function start() {
   const round = (g, x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
   function text(g, str, x, y, font, color, align = "left") { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(str, x, y); }
 
-  const quoteA = drawQuote(QUOTES.a), quoteB = drawQuote(QUOTES.b);
+  const quoteB = drawQuote(QUOTES.t);
 
   const bars = Array.from({ length: 29 }, (_, i) => 30 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45)) * 190);
   const voice = canvas(g => {
     round(g, 0, 100, W, 600, 56, "#E8F7EE");
-    text(g, "Carpenter B", 48, 188, "800 46px Manrope", "#063D23");
-    text(g, "Voice note  0:12", 48, 234, "400 28px Noto", "#4B6355");
+    text(g, "Ngozi, tailor", 48, 188, "800 46px Manrope", "#063D23");
+    text(g, "Voice note  0:14", 48, 234, "400 28px Noto", "#4B6355");
     bars.forEach((h, i) => round(g, 48 + i * 17.4, 380 - h / 2, 9, h, 5, "#0B7A3B"));
-    ["“Oga, everything", "go be like", "five million.”"].forEach((l, i) => text(g, l, 48, 545 + i * 56, "700 44px Noto", "#0E1F16"));
+    ["“Madam, the ten", "gowns go be like", "five-fifty.”"].forEach((l, i) => text(g, l, 48, 545 + i * 56, "700 44px Noto", "#0E1F16"));
+  });
+  const reply = (lines, when) => canvas(g => {
+    round(g, 0, 200, W, 400, 56, "#ffffff");
+    text(g, "Madam Kemi", 48, 290, "800 46px Manrope", "#063D23");
+    lines.forEach((l, i) => text(g, l, 48, 390 + i * 66, "700 48px Noto", "#0E1F16"));
+    text(g, when, W - 48, 560, "400 28px Noto", "#4B6355", "right");
+  });
+  const okay = reply(["“Okay, no wahala.", "Start work.”"], "Saturday");
+  const agreed = reply(["“I don see am.", "Make we start.”"], "Read");
+  const memories = canvas(g => {
+    const side = (y, who, said, sum, bg, ink) => {
+      round(g, 0, y, W, 330, 40, bg);
+      text(g, who, 48, y + 76, "700 34px Noto", ink);
+      text(g, sum, 48, y + 195, "700 92px Noto", ink);
+      text(g, said, 48, y + 270, "400 36px Noto", ink);
+    };
+    side(40, "Madam Kemi remembers", "“Na four-fifty you talk.”", "₦450,000", "#FFF0C2", "#3B2A00");
+    side(430, "Ngozi remembers", "“I talk five-fifty!”", "₦550,000", "#E8F7EE", "#063D23");
   });
 
   function card(source, w = 3.6, h = 4.8) {
@@ -46,10 +64,10 @@ async function start() {
     world.add(m); return m;
   }
   const PW = 3.6, PH = PW * QH / QW;
-  const vCard = card(voice), aCard = card(quoteA, PW, PH), bCard = card(quoteB, PW, PH);
+  const vCard = card(voice), kCard = card(okay), mCard = card(memories), bCard = card(quoteB, PW, PH), rCard = card(agreed);
 
   /* the questions a bare price leaves behind */
-  const doubts = [["Which wood?", -2.2, 2.0], ["Labour na how much?", 1.7, 1.25], ["Transport dey inside?", -1.8, -2.4], ["Why five million?", 1.9, -1.7]].map(([s, x, y]) => {
+  const doubts = [["Na per gown?", -2.2, 2.0], ["Lining dey inside?", 1.8, 0.45], ["Which beads?", -1.8, -2.4], ["Na which price?", 1.9, -1.7]].map(([s, x, y]) => {
     const c = document.createElement("canvas"); c.width = 512; c.height = 112;
     const g = c.getContext("2d");
     round(g, 4, 4, 504, 104, 52, "#F4C542");
@@ -98,9 +116,11 @@ async function start() {
   scene.add(dustPts);
 
   /* ---------- timeline: [x, y, z, turn, scale, opacity] per chapter ---------- */
-  const V = [[-2.1, -.1, 0, .28, 1, 1], [0, 0, .6, 0, 1.12, 1], [-3, -1, -3, .6, .8, .18], [0, 0, 0, 0, 1, 0], [0, 0, -5, 0, .5, 0]];
-  const A = [[2.1, .1, 0, -.28, 1, 1], [4.2, .4, -5, -.7, .8, .12], [0, 0, 1, 0, 1.15, 1], [4.5, 0, -7, -.6, .6, 0], [2.1, .1, -.3, -.24, .97, 1]];
+  const V = [[-2, .1, 0, .28, 1, 1], [0, 0, .6, 0, 1.12, 1], [0, 0, -5, 0, .6, 0], [0, 0, 0, 0, 1, 0], [0, 0, -5, 0, .5, 0]];
+  const K = [[2.1, -.3, 0, -.28, .95, 1], [4.2, -.6, -5, -.7, .8, .1], [0, 0, -6, 0, .5, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 0]];
+  const M = [[0, 0, -6, 0, .5, 0], [0, 0, -6, 0, .5, 0], [0, 0, .8, 0, 1.12, 1], [4.5, 0, -7, -.6, .6, 0], [0, 0, -6, 0, .5, 0]];
   const B = [[0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 0], [0, 0, .8, 0, 1.15, 1], [-2.1, -.05, .3, .24, 1.04, 1]];
+  const R = [[5, 0, -3, -.6, .8, 0], [5, 0, -3, -.6, .8, 0], [5, 0, -3, -.6, .8, 0], [5, -.4, -2, -.6, .8, 0], [2.1, -.4, 0, -.24, .97, 1]];
   const clamp = v => Math.min(1, Math.max(0, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   function place(mesh, keys, u, bob, fade) {
@@ -140,8 +160,10 @@ async function start() {
     // on tall screens a lone card can be larger than a pair
     const solo = narrow ? smooth(.3, .9, u) * (1 - smooth(3.3, 3.9, u)) : 0;
     world.scale.setScalar(fit * (1 + solo * .45));
-    place(vCard, V, u, t * 1.3, u > 2.25 ? Math.max(0, .18 * (1 - smooth(2.25, 2.4, u))) : null);
-    place(aCard, A, u, t * 1.1 + 2);
+    place(vCard, V, u, t * 1.3);
+    place(kCard, K, u, t * 1.1 + 2);
+    place(mCard, M, u, t * .9 + 1);
+    place(rCard, R, u, t * 1.4 + 3);
     place(bCard, B, u, t * 1.2 + 4, smooth(2.82, 3.0, u));
     const d = smooth(.55, .95, u) * (1 - smooth(1.3, 1.65, u));
     doubts.forEach((s, i) => {
