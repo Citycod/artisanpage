@@ -1,4 +1,5 @@
 import * as THREE from "./vendor/three.module.min.js";
+import { W as QW, H as QH, QUOTES, drawQuote, fontsReady } from "./doc.js";
 
 const root = document.getElementById("story");
 const stage = root.querySelector(".stage");
@@ -10,7 +11,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) start().catch(() =>
 async function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  await Promise.all([document.fonts.load("800 40px Manrope"), document.fonts.load("400 30px Noto"), document.fonts.load("700 30px Noto")]).catch(() => {});
+  await fontsReady();
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
@@ -27,24 +28,7 @@ async function start() {
   const round = (g, x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
   function text(g, str, x, y, font, color, align = "left") { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(str, x, y); }
 
-  const quote = (who, rows, total) => canvas(g => {
-    round(g, 0, 0, W, H, 28, "#ffffff");
-    round(g, 0, 0, W, 18, 0, "#063D23");
-    text(g, who, 44, 92, "800 46px Manrope", "#063D23");
-    text(g, "QUOTATION", 44, 140, "700 28px Noto", "#0B7A3B");
-    g.fillStyle = "#063D23"; g.fillRect(44, 170, W - 88, 4);
-    rows.forEach(([a, b], i) => {
-      const y = 245 + i * 92;
-      text(g, a, 44, y, "400 33px Noto", "#0E1F16");
-      text(g, b, W - 44, y, "700 33px Noto", "#0E1F16", "right");
-      g.fillStyle = "#CBE8D7"; g.fillRect(44, y + 30, W - 88, 2);
-    });
-    round(g, 30, 590, W - 60, 160, 20, "#063D23");
-    text(g, "TOTAL", 60, 645, "700 28px Noto", "#B9D8C6");
-    text(g, total, 60, 720, "700 66px Noto", "#ffffff");
-  });
-  const quoteA = quote("Carpenter A", [["Materials", "₦5,400,000"], ["Workmanship", "₦1,350,000"], ["Transport", "₦250,000"]], "₦7,000,000");
-  const quoteB = quote("Carpenter B", [["Materials", "₦3,900,000"], ["Workmanship", "₦950,000"], ["Transport", "₦150,000"]], "₦5,000,000");
+  const quoteA = drawQuote(QUOTES.a), quoteB = drawQuote(QUOTES.b);
 
   const bars = Array.from({ length: 29 }, (_, i) => 30 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45)) * 190);
   const voice = canvas(g => {
@@ -55,13 +39,14 @@ async function start() {
     ["“Oga, everything", "go be like", "five million.”"].forEach((l, i) => text(g, l, 48, 545 + i * 56, "700 44px Noto", "#0E1F16"));
   });
 
-  function card(source) {
+  function card(source, w = 3.6, h = 4.8) {
     const map = new THREE.CanvasTexture(source);
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 4.8), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
     world.add(m); return m;
   }
-  const vCard = card(voice), aCard = card(quoteA), bCard = card(quoteB);
+  const PW = 3.6, PH = PW * QH / QW;
+  const vCard = card(voice), aCard = card(quoteA, PW, PH), bCard = card(quoteB, PW, PH);
 
   /* the questions a bare price leaves behind */
   const doubts = [["Which wood?", -2.2, 2.0], ["Labour na how much?", 1.7, 1.25], ["Transport dey inside?", -1.8, -2.4], ["Why five million?", 1.9, -1.7]].map(([s, x, y]) => {
@@ -75,14 +60,14 @@ async function start() {
   });
 
   /* ---------- particles: the voice wave becomes the quotation ---------- */
-  const px = quoteB.getContext("2d").getImageData(0, 0, W, H).data;
+  const px = quoteB.getContext("2d").getImageData(0, 0, QW, QH).data;
   const from = [], to = [], col = [], seed = [];
-  for (let y = 4; y < H; y += 7) for (let x = 4; x < W; x += 7) {
-    const k = (y * W + x) * 4;
+  for (let y = 6; y < QH; y += 11) for (let x = 6; x < QW; x += 11) {
+    const k = (y * QW + x) * 4;
     if (px[k + 3] < 200) continue;
     const b = Math.floor(Math.random() * bars.length);
     from.push((48 + b * 17.4 + Math.random() * 9 - 300) / 600 * 3.6 * 1.35, (Math.random() - .5) * bars[b] / 800 * 4.8 * 1.6, (Math.random() - .5) * .3);
-    to.push((x - 300) / 600 * 3.6, (400 - y) / 800 * 4.8, 0);
+    to.push((x - QW / 2) / QW * PW, (QH / 2 - y) / QH * PH, 0);
     const white = px[k] > 235 && px[k + 1] > 235;
     col.push(white ? .72 : px[k] / 255, white ? .93 : Math.max(px[k + 1] / 255, .45), white ? .8 : px[k + 2] / 255);
     seed.push(Math.random());
