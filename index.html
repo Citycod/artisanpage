@@ -174,6 +174,9 @@ canvas.fx.front{z-index:3}
 .big{font-family:Noto,system-ui,sans-serif}
 .deep .seg button[aria-pressed=false]{color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.phone{height:min(580px,calc(100vh - 150px));width:auto;aspect-ratio:408/862;background:#063D23}
+.phone .scr{padding:0}.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:860px){.inline.phone{width:min(270px,100%);height:auto}.inline .scr{position:absolute}}
 </style>
 </head>
 <body>
@@ -202,13 +205,13 @@ canvas.fx.front{z-index:3}
 <div id="steps">
 <div class="step on"><em>1</em><h3>Talk the job</h3><p>Tap the circle and call the customer name, materials, prices and workmanship. You can also type or snap your price list.</p></div>
 <div class="step"><em>2</em><h3>Check am well</h3><p>Read every line and tap any one to fix it. If a price is missing, the app asks you. It does not guess.</p></div>
-<div class="step"><em>3</em><h3>Send am</h3><p>Confirm, then share the PDF to WhatsApp. Your quote stays under My quotes for when the customer comes back.</p></div>
+<div class="step"><em>3</em><h3>Send am</h3><p>Confirm to create the quote, then share the PDF to WhatsApp. Your quote stays under My quotes for when the customer comes back.</p></div>
 </div>
-<div class="stick" aria-hidden="true"><div class="phone" id="phone">
-<div class="scr on"><h4>Talk the job</h4><div class="orb"></div><p style="text-align:center">I dey hear you…</p><div class="pbtn">Done</div></div>
-<div class="scr"><h4>Check am well</h4><div class="mini" style="--line:#CBE8D7;--brand:#0B7A3B"><div><span>Cabinets and worktop</span><b>₦3,900,000</b></div><div><span>Workmanship</span><b>₦950,000</b></div><div><span>Transport</span><b>₦150,000</b></div><div><b>Total</b><b>₦5,000,000</b></div></div><div class="pbtn">E correct</div></div>
-<div class="scr"><h4>E don ready</h4><div style="background:#E8F7EE;border-radius:14px;padding:18px"><b>Quotation for Mr Tunde</b><br>PDF<br><span class="big" style="font-size:2rem">₦5,000,000</span></div><div class="pbtn">Share on WhatsApp</div></div>
-</div></div>
+<div class="stick"><div class="phone" id="phone">
+<div class="scr on"><img src="shots/talk.webp" width="390" height="844" alt="App screen listening to the artisan, with a Done button"></div>
+<div class="scr"><img src="shots/check.webp" width="390" height="844" alt="App screen showing the lines to check before confirming"></div>
+<div class="scr"><img src="shots/done.webp" width="390" height="844" alt="App screen confirming that the quote was created"></div>
+</div>
 </div></div></section>
 
 <section id="ways" class="alt"><div class="wrap">
@@ -277,7 +280,7 @@ if(!still){var io=new IntersectionObserver(function(es){es.forEach(function(e){i
 all(".reveal").forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("pre");io.observe(el)}});
 addEventListener("hashchange",function(){var t=document.getElementById(location.hash.slice(1));if(t)[].forEach.call(t.querySelectorAll(".pre"),function(e){e.classList.remove("pre")})})}
 var steps=all(".step"),screens=all("#phone .scr");
-steps.forEach(function(s,i){var p=document.createElement("div");p.className="phone inline";p.setAttribute("aria-hidden","true");var c=screens[i].cloneNode(true);c.classList.add("on");p.appendChild(c);s.appendChild(p)});
+steps.forEach(function(s,i){var p=document.createElement("div");p.className="phone inline";var c=screens[i].cloneNode(true);c.classList.add("on");p.appendChild(c);s.appendChild(p)});
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=steps.indexOf(e.target);steps.forEach(function(s,i){s.classList.toggle("on",i===n)});screens.forEach(function(s,i){s.classList.toggle("on",i===n)})}})},{rootMargin:"-45% 0px -45% 0px"});
 steps.forEach(function(s){so.observe(s)});
 var vals=[[950000,"₦5,000,000","Five million naira only"],[750000,"₦4,800,000","Four million, eight hundred thousand naira only"]];
